@@ -9,14 +9,14 @@ import java.util.List;
 @Entity(name = "Mission")
 @Table(name="tb_mission")
 public class MissionModel {
-    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Enumerated(EnumType.STRING)
     private MissionRanking ranking;
     private String name;
-    private NinjaModel ninja;
+    @OneToMany(mappedBy = "missions")
+    private List<NinjaModel> ninjas;
 
     public Long getId() {
         return id;
@@ -42,21 +42,21 @@ public class MissionModel {
         this.name = name;
     }
 
-    public NinjaModel getNinja() {
-        return ninja;
+    public List<NinjaModel> getNinjas() {
+        return ninjas;
     }
 
-    public void setNinja(NinjaModel ninja) {
-        this.ninja = ninja;
+    public void setNinjas(List<NinjaModel> ninjas) {
+        this.ninjas = ninjas;
     }
 
 
 
-    public MissionModel(Long id, MissionRanking ranking, String name, NinjaModel ninja, Long ninjaId) {
+    public MissionModel(Long id, MissionRanking ranking, String name, List<NinjaModel> ninjas, Long ninjaId) {
         this.id = id;
         this.ranking = ranking;
         this.name = name;
-        this.ninja = ninja;
+        this.ninjas = ninjas;
     }
 
     public MissionModel() {

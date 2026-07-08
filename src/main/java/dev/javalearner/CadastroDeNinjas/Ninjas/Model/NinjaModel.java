@@ -1,6 +1,9 @@
-package dev.javalearner.CadastroDeNinjas;
+package dev.javalearner.CadastroDeNinjas.Ninjas.Model;
 
+import dev.javalearner.CadastroDeNinjas.Missions.Model.MissionModel;
 import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 @Table(name="tb_ninjas")
@@ -12,6 +15,9 @@ public class NinjaModel {
     private String email;
     private String village;
     private int age;
+    @ManyToOne
+    @JoinColumn(name = "mission_id")
+    private MissionModel missions;
 
 
     public NinjaModel(String name, String email, String village, int age) {

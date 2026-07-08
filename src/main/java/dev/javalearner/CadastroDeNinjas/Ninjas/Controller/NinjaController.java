@@ -1,4 +1,4 @@
-package dev.javalearner.CadastroDeNinjas;
+package dev.javalearner.CadastroDeNinjas.Ninjas.Controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,4 +12,7 @@ public class NinjaController {
     public String welcome(){
         return "Essa é a minha primeira mensagem nessa rota";
     }
+
+
+
 }
