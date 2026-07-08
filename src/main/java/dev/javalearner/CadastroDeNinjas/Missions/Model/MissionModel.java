@@ -9,6 +9,7 @@ import java.util.List;
 @Entity(name = "Mission")
 @Table(name="tb_mission")
 public class MissionModel {
+    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
