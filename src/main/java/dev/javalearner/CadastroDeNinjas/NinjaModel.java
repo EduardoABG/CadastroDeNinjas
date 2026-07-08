@@ -5,8 +5,6 @@ import jakarta.persistence.*;
 @Entity
 @Table(name="tb_ninjas")
 public class NinjaModel {
-
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
